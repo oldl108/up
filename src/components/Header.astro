@@ -1,0 +1,174 @@
+---
+const nav = [
+  { zh: "首页", en: "Home", href: "/" },
+  { zh: "博客", en: "Blog", href: "/blog" },
+  { zh: "关于", en: "About", href: "/about" },
+]
+const path = Astro.url.pathname
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="首页">
+      <span class="logo-mark">L</span>
+      <span class="logo-name">lin</span>
+      <span class="logo-tld">.dev</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      {
+        nav.map((item) => {
+          const active = item.href === "/" ? path === "/" : path.startsWith(item.href)
+          return (
+            <a href={item.href} class:list={["nav-link", { active }]}>
+              <span data-zh>{item.zh}</span>
+              <span data-en style="display:none">{item.en}</span>
+            </a>
+          )
+        })
+      }
+    </nav>
+
+    <div class="header-controls">
+      <div class="lang-switch" role="group" aria-label="语言切换">
+        <button type="button" data-lang-btn="zh" class="active">中</button>
+        <button type="button" data-lang-btn="en">EN</button>
+      </div>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换主题">
+        <span aria-hidden="true">◐</span>
+        <span data-theme-label>Light</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    background: color-mix(in srgb, var(--background) 80%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    gap: 16px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+  .logo-mark {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--accent);
+    color: var(--accent-foreground);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .logo-name {
+    color: var(--foreground);
+    font-size: 0.95rem;
+  }
+  .logo-tld {
+    color: var(--muted-2);
+    font-size: 0.95rem;
+  }
+  .nav {
+    display: flex;
+    gap: 4px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .nav-link {
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: color 0.18s ease, background 0.18s ease;
+  }
+  .nav-link:hover {
+    color: var(--foreground);
+    background: var(--card-hover);
+  }
+  .nav-link.active {
+    color: var(--foreground);
+    font-weight: 500;
+  }
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .lang-switch {
+    display: flex;
+    background: var(--card-hover);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .lang-switch button {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .lang-switch button.active {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--foreground);
+    padding: 6px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .theme-toggle:hover {
+    background: var(--card-hover);
+    border-color: var(--border-strong);
+  }
+
+  @media (max-width: 640px) {
+    .nav {
+      position: static;
+      transform: none;
+      gap: 0;
+    }
+    .nav-link {
+      padding: 6px 8px;
+      font-size: 0.85rem;
+    }
+    .logo-name,
+    .logo-tld {
+      display: none;
+    }
+    .theme-toggle span:last-child {
+      display: none;
+    }
+  }
+</style>

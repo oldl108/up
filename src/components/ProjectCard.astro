@@ -1,0 +1,119 @@
+---
+import type { Project } from "../data/content"
+
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+const isExternal = project.href.startsWith("http")
+---
+
+<a
+  href={project.href}
+  class="project-card"
+  {...isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}}
+>
+  <div class="project-head">
+    <h3 class="project-name">{project.name}</h3>
+    <span class:list={["badge", project.status]}>
+      <span class="badge-dot" aria-hidden="true"></span>
+      {project.status === "live" ? (
+        <>
+          <span data-zh>运行中</span>
+          <span data-en style="display:none">Live</span>
+        </>
+      ) : (
+        <>
+          <span data-zh>待上线</span>
+          <span data-en style="display:none">Soon</span>
+        </>
+      )}
+    </span>
+  </div>
+  <p class="project-desc">
+    <span data-zh>{project.desc}</span>
+    <span data-en style="display:none">{project.descEn}</span>
+  </p>
+  <span class="project-cta mono">
+    <span data-zh>{project.cta}</span>
+    <span data-en style="display:none">{project.ctaEn}</span>
+    <span aria-hidden="true">→</span>
+  </span>
+</a>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    padding: 22px 22px 20px;
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+  }
+  .project-card:hover {
+    border-color: var(--border-strong);
+    background: var(--card-hover);
+    transform: translateY(-2px);
+  }
+  .project-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .project-name {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .badge.live {
+    background: var(--badge-live-bg);
+    color: var(--badge-live-fg);
+  }
+  .badge.soon {
+    background: var(--badge-soon-bg);
+    color: var(--badge-soon-fg);
+  }
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .badge.live .badge-dot {
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .project-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+  .project-cta {
+    font-size: 0.85rem;
+    color: var(--link);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .project-card:hover .project-cta {
+    gap: 9px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project-card:hover { transform: none; }
+    .badge.live .badge-dot { animation: none; }
+  }
+</style>

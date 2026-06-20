@@ -1,0 +1,53 @@
+---
+import Layout from "../../layouts/Layout.astro"
+import PostList from "../../components/PostList.astro"
+import { getSortedPosts } from "../../lib/posts"
+
+const posts = await getSortedPosts()
+---
+
+<Layout title="博客 · Lin">
+  <main class="container page">
+    <header class="page-head">
+      <p class="prompt mono">
+        <span class="prompt-path">~/lin/blog</span>
+        <span class="prompt-dollar">$</span>
+        <span>ls -la</span>
+      </p>
+      <h1 class="page-title">
+        <span data-zh>博客</span><span data-en style="display:none">Blog</span>
+      </h1>
+      <p class="page-sub">
+        <span data-zh>共 {posts.length} 篇 · 关于 AI、独立开发、产品与思考。</span>
+        <span data-en style="display:none">{posts.length} posts · on AI, indie hacking, product and thinking.</span>
+      </p>
+    </header>
+
+    <PostList posts={posts} />
+  </main>
+</Layout>
+
+<style>
+  .page {
+    padding-top: 56px;
+    min-height: 70vh;
+  }
+  .page-head {
+    margin-bottom: 28px;
+  }
+  .prompt {
+    font-size: 0.875rem;
+    margin-bottom: 14px;
+  }
+  .prompt-path { color: var(--terminal-prompt); font-weight: 600; }
+  .prompt-dollar { color: var(--muted); margin-inline: 6px; }
+  .page-title {
+    font-size: clamp(2.25rem, 6vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .page-sub {
+    color: var(--muted);
+    margin-top: 10px;
+  }
+</style>

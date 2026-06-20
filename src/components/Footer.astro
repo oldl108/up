@@ -1,0 +1,61 @@
+---
+const year = new Date().getFullYear()
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-copy mono">
+      © {year} Lin ·
+      <span data-zh>用心打造</span>
+      <span data-en style="display:none">crafted with care</span>
+    </span>
+    <div class="footer-links">
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://x.com" target="_blank" rel="noopener noreferrer">X</a>
+      <a href="/rss.xml">RSS</a>
+      <span class="footer-system mono">Geist Design System</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 5rem;
+    padding-block: 2rem;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .footer-links a {
+    transition: color 0.18s ease;
+  }
+  .footer-links a:hover {
+    color: var(--foreground);
+  }
+  .footer-system {
+    color: var(--muted-2);
+    font-size: 0.75rem;
+  }
+  @media (max-width: 640px) {
+    .footer-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>

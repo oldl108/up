@@ -1,0 +1,84 @@
+---
+import Layout from "../layouts/Layout.astro"
+---
+
+<Layout title="关于 · Lin">
+  <main class="container about">
+    <p class="prompt mono">
+      <span class="prompt-path">~/lin</span>
+      <span class="prompt-dollar">$</span>
+      <span>cat about.md</span>
+    </p>
+    <h1 class="page-title">
+      <span data-zh>关于我</span><span data-en style="display:none">About</span>
+    </h1>
+
+    <div class="prose">
+      <p data-zh>你好，我是 Lin。一名独立开发者与全栈工程师，正在把多年的工程经验投入到 AI 应用与独立产品的开发中。</p>
+      <p data-en style="display:none">Hi, I'm Lin — an indie developer and full-stack engineer, channeling years of engineering experience into AI apps and independent products.</p>
+
+      <h2 data-zh>我在做什么</h2>
+      <h2 data-en style="display:none">What I do</h2>
+      <p data-zh>我喜欢从零开始打造产品：发现问题、验证想法、写代码、上线、迭代。这个网站就是我记录这一切的地方。</p>
+      <p data-en style="display:none">I love building products from scratch: finding problems, validating ideas, writing code, shipping, iterating. This site is where I document all of it.</p>
+
+      <h2 data-zh>技术栈</h2>
+      <h2 data-en style="display:none">Stack</h2>
+      <ul>
+        <li>TypeScript · React · Astro</li>
+        <li>Node.js · Postgres</li>
+        <li data-zh>AI 应用开发 · 提示工程</li>
+        <li data-en style="display:none">AI app development · Prompt engineering</li>
+      </ul>
+
+      <h2 data-zh>联系我</h2>
+      <h2 data-en style="display:none">Contact</h2>
+      <p data-zh>欢迎通过 <a href="https://x.com" target="_blank" rel="noopener noreferrer">X</a> 或 <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a> 找到我。</p>
+      <p data-en style="display:none">Reach me on <a href="https://x.com" target="_blank" rel="noopener noreferrer">X</a> or <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .about {
+    max-width: 720px;
+    padding-top: 56px;
+    min-height: 70vh;
+  }
+  .prompt {
+    font-size: 0.875rem;
+    margin-bottom: 14px;
+  }
+  .prompt-path { color: var(--terminal-prompt); font-weight: 600; }
+  .prompt-dollar { color: var(--muted); margin-inline: 6px; }
+  .page-title {
+    font-size: clamp(2.25rem, 6vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .prose {
+    margin-top: 32px;
+  }
+  .prose :global(p) {
+    margin-bottom: 1.25rem;
+    line-height: 1.75;
+  }
+  .prose :global(h2) {
+    font-size: 1.35rem;
+    font-weight: 650;
+    margin: 2rem 0 0.85rem;
+    letter-spacing: -0.01em;
+  }
+  .prose :global(ul) {
+    padding-left: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .prose :global(li) {
+    margin-bottom: 0.5rem;
+  }
+  .prose :global(a) {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

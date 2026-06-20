@@ -1,0 +1,68 @@
+---
+import { formatDate } from "../data/content"
+import type { Post } from "../lib/posts"
+
+interface Props {
+  posts: Post[]
+}
+const { posts } = Astro.props
+---
+
+<ul class="post-list">
+  {
+    posts.map((post) => (
+      <li class="post-item">
+        <a href={`/blog/${post.slug}`} class="post-link">
+          <span class="post-title">
+            <span data-zh>{post.data.title}</span>
+            <span data-en style="display:none">{post.data.titleEn ?? post.data.title}</span>
+          </span>
+          <time class="post-date mono" datetime={post.data.date.toISOString()}>
+            <span data-zh>{formatDate(post.data.date, "zh")}</span>
+            <span data-en style="display:none">{formatDate(post.data.date, "en")}</span>
+          </time>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .post-list {
+    list-style: none;
+  }
+  .post-item {
+    border-bottom: 1px dashed var(--border);
+  }
+  .post-item:last-child {
+    border-bottom: none;
+  }
+  .post-link {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 8px;
+    border-radius: 8px;
+    transition: background 0.18s ease, padding-left 0.18s ease;
+  }
+  .post-link:hover {
+    background: var(--card-hover);
+    padding-left: 16px;
+  }
+  .post-title {
+    font-size: 1.0625rem;
+    color: var(--foreground);
+  }
+  .post-date {
+    flex-shrink: 0;
+    font-size: 0.8125rem;
+    color: var(--muted-2);
+  }
+  @media (max-width: 640px) {
+    .post-link {
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+</style>
